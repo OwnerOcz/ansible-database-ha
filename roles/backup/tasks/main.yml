@@ -1,0 +1,31 @@
+---
+- name: Create backup directory
+  ansible.builtin.file:
+    path: "{{ backup_dir }}"
+    state: directory
+    owner: postgres
+    group: postgres
+    mode: "0700"
+
+- name: Install PostgreSQL client utilities
+  ansible.builtin.apt:
+    name: postgresql-client
+    state: present
+
+- name: Create PostgreSQL backup script
+  ansible.builtin.copy:
+    dest: /usr/local/sbin/postgresql-backup
+    owner: root
+    group: root
+    mode: "0750"
+    content: |
+      #!/bin/sh
+      set -eu
+      DATE=$(date '+%Y-%m-%d_%H-%M-%S')
+      pg_dumpall -U postgres | gzip > "{{ backup_dir }}/postgres-$DATE.sql.gz"
+
+- name: Run PostgreSQL backup
+  ansible.builtin.command:
+    cmd: /usr/local/sbin/postgresql-backup
+  become_user: postgres
+  changed_when: true

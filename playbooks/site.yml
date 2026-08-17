@@ -1,0 +1,8 @@
+﻿---
+- name: Configure PostgreSQL servers
+  hosts: database
+  become: true
+  roles:
+    - postgresql
+    - backup
+    - monitoring

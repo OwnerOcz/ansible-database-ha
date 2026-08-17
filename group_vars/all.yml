@@ -1,0 +1,6 @@
+﻿---
+postgresql_version: 16
+postgresql_port: 5432
+postgresql_database: appdb
+postgresql_user: appuser
+backup_dir: /var/backups/postgresql
